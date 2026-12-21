@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>焼きたてパン むぎの家</title>
+    <link rel="stylesheet" href="style.css">
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="logo">焼きたてパン むぎの家</div>
+      <button class="menu-btn" id="menuBtn" aria-label="メニューを開く">&#9776;</button>
+      <nav class="site-nav" id="siteNav">
+        <a href="#menu">メニュー</a>
+        <a href="#news">お知らせ</a>
+        <a href="#access">アクセス</a>
+      </nav>
+    </header>
+    <section class="hero">
+      <img id="heroImg" src="hero.jpg" alt="サロンの店内"> 
+      <div class="hero-text">
+        <h1>毎朝焼きたて、笑顔のパン</h1>
+        <p>駅から徒歩5分 / 7:00 - 18:00</p>
+      </div>
+      <button id = "prevBtn" class="slider-btn prev" aria-label="前の写真">&lt;</button>
+      <button id="nextBtn" class="slider-btn next" aria-label="次の写真">&gt;</button>
+      <div class="dots" id="dots"></div>
+    </section>
+    <section id="menu">
+      <h2>おすすめメニュー</h2>
+      <div class="cards">
+        <article class="card">
+          <img src="latte.jpg" alt="クロワッサン">
+          <div class="card-body">
+           <h3>クロワッサン</h3>
+           <p>バターたっぷり、サクサクの層</p> 
+           <p class="price">¥320</p>
+          </div>
+        </article>
+        <!-- このcard をあと２つコピーして中身を変える-->
+        <article class="card">
+          <img src="pancake.jpg" alt="天然酵母の食パン">
+          <div class="card-body">
+           <h3>天然酵母の食パン</h3>
+           <p>もっちりやわらか、毎日食べたい味</p> 
+           <p class="price">¥480</p>
+          </div>
+        </article>
+        <article class="card">
+          <img src="cake.jpg" alt="メロンパン">
+          <div class="card-body">
+           <h3>メロンパン</h3>
+           <p>外はカリッと、中はふんわり</p> 
+           <p class="price">¥3,500</p>
+          </div>
+        </article>
+      </div>
+        <section>
+          <h2>パンのギャラリー</h2>
+          <div class="gallery">
+            <img src="style1.jpg" alt="バゲット">
+            <img src="style2.jpg" alt="シナモンロール">
+            <img src="style3.jpg" alt="カレーパン">
+            <img src="style4.jpg" alt="パンの棚">
+          </div>
+        </section>
+        <section>
+          <h2>人気ランキング</h2>
+          <ol class="ranking">
+            <li>クロワッサン<span>¥320</span></li>
+            <li>天然酵母の食パン<span>¥480</span></li>
+            <li>メロンパン<span>¥3,500</span></li>
+          </ol>
+        </section>
+        <section id="news">
+          <h2>お知らせ</h2>
+          <ul class="news">
+            <li><time>2026.12.01</time>  年末は12月29日まで営業します</li>
+            <li><time>2026.11.15</time>  冬限定のシュトーレンを始めました</li>
+          </ul>
+        </section>
+        <section id="access">
+          <h2>店舗情報</h2>
+          <table class="info">
+            <tr>
+              <th>住所</th>
+              <td>東京都○○区○○1-2-3</td>
+            </tr>
+            <tr>
+              <th>営業時間</th>
+              <td>7:00 - 18:00 （月曜定休）</td>
+            </tr>
+            <tr>
+              <th>電話</th>
+              <td>03-0000-0000</td>
+            </tr>
+          </table>
+          <iframe class="map" src="https://maps.google.com/maps?q=東京駅&output=embed" loading="lazy"></iframe>
+          <a class="reserve-btn" href="tel:03-0000-0000">電話で取り置きする</a>
+        </section>
+    </section>
+    <section id="faq">
+      <h2>よくある質問</h2>
+      <details class="faq-item">
+        <summary>取り置きはできますか？</summary>
+        <p>お電話またはお問い合わせフォームからご連絡ください。</p>
+      </details>
+      <details class="faq-item">
+        <summary>駐車場はありますか？</summary>
+        <p>店舗前に２台分の駐車スペースがあります。</p>
+      </details>
+      <details class="faq-item">
+        <summary>クレジットカードは使えますか？</summary>
+        <p>各種クレジットカードと電子マネーがご利用いただけます。</p>
+      </details>
+    </section>
+    <section id="contact">
+      <h2>お問い合わせ</h2>
+      <form class="contact-form" action="#" method="post">
+        <label>お名前
+          <input type="text" name="name" required>
+        </label>
+        <label>メールアドレス
+          <input type="email" name="email" required>
+        </label>
+        <label>お問い合わせ内容
+        <textarea name="message" rows="5" required></textarea>
+        </label>
+        <button type="submit" class="submit-btn">送信する</button>
+      </form>
+    </section>
+    <footer class="site-footer">
+      <p>© 2026 焼きたてパン むぎの家</p>
+    </footer> 
+    <div class="lightbox" id="lightbox">
+      <img id="lightboxImg" src="" alt="大きく表示した写真">
+    </div>
+    <button id="toTop" class="to-top" aria-label="トップへ戻る">&uarr;</button>
+    <script>
+      const menuBtn = document.getElementById('menuBtn');
+      const siteNav = document.getElementById('siteNav');
+      menuBtn.addEventListener('click', function () {
+        siteNav.classList.toggle('open');
+        if(siteNav.classList.contains('open')) {
+          menuBtn.innerHTML = '&times;';
+        } else {
+          menuBtn.innerHTML = '&#9776;';
+        } 
+      });
+      const fadeEls = document.querySelectorAll('section');
+      fadeEls.forEach(function(el) {
+        el.classList.add('fade-up');
+      });
+      const observer = new IntersectionObserver(function(entries) {
+        entries.forEach(function(entry) {
+          if(entry.isIntersecting) {
+            entry.target.classList.add('show');
+          }
+        });
+      });
+      fadeEls.forEach(function(el) {
+        observer.observe(el);
+      });
+      const toTop = document.getElementById('toTop');
+      window.addEventListener(`scroll`,function (){
+        if(window.scrollY > 300){
+          toTop.classList.add(`show`);
+        }
+        else {
+          toTop.classList.remove(`show`);
+        }
+      });
+      toTop.addEventListener(`click`,function(){
+        window.scrollTo({ top: 0,behavior: `smooth`});
+      });
+      const heroImg = document.getElementById(`heroImg`);
+      const heroPhotos = [`hero.jpg`, `style1.jpg`,`style2.jpg`,`style3.jpg`];
+      let heroIndex = 0;
+      const dots = document.getElementById(`dots`);
+      heroPhotos.forEach(function(photo, i){
+        const dot = document.createElement(`button`);
+        dot.className =`dot`;
+        if(i === 0){
+          dot.classList.add(`active`);
+        }
+        dot.addEventListener(`click`,function(){
+          showPhoto(i);
+        });
+        dots.appendChild(dot);
+      });
+      function updateDots(){
+        const allDots = dots.querySelectorAll(`.dot`);
+        allDots.forEach(function(dot,i){
+          if(i === heroIndex){
+            dot.classList.add(`active`);
+          }
+          else{
+            dot.classList.remove(`active`);
+          }
+        });
+      }
+      function showPhoto(index) {
+        heroIndex =(index + heroPhotos.length) % heroPhotos.length;
+        heroImg.classList.add(`fading`);
+        setTimeout(function(){
+          heroImg.src = heroPhotos[heroIndex];
+          heroImg.classList.remove(`fading`);
+          updateDots();
+        },800);
+      }
+      document.getElementById(`prevBtn`).addEventListener(`click`, function(){
+        showPhoto(heroIndex - 1);
+      });
+      document.getElementById(`nextBtn`).addEventListener(`click`,function(){
+        showPhoto(heroIndex + 1);
+      });
+      setInterval(function(){
+        showPhoto(heroIndex + 1);      
+      },4000);
+      const lightbox = document.getElementById(`lightbox`);
+      const lightboxImg = document.getElementById(`lightboxImg`);
+      const galleryImgs = document.querySelectorAll(`.gallery img`);
+      galleryImgs.forEach(function(img){
+        img.addEventListener(`click` , function(){
+          lightboxImg.src = img.src;
+          lightbox.classList.add(`open`);
+        });
+      });
+      lightbox.addEventListener(`click` , function(){
+        lightbox.classList.remove(`open`);
+      });
+    </script>
+      
