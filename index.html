@@ -28,8 +28,14 @@
     </section>
     <section id="menu">
       <h2>おすすめメニュー</h2>
+      <div class="tabs">
+        <button class="tab-btn active" data-tab="all">すべて</button>
+        <button class="tab-btn" data-tab="kashi">菓子パン</button>
+        <button class="tab-btn" data-tab="shoku">食パン・食事パン</button>
+        <button class="tab-btn" data-tab="sozai">惣菜パン</button>
+      </div>
       <div class="cards">
-        <article class="card">
+        <article class="card" data-cat="shoku">
           <img src="latte.jpg" alt="クロワッサン">
           <div class="card-body">
            <h3>クロワッサン</h3>
@@ -38,7 +44,7 @@
           </div>
         </article>
         <!-- このcard をあと２つコピーして中身を変える-->
-        <article class="card">
+        <article class="card" data-cat="shoku">
           <img src="pancake.jpg" alt="天然酵母の食パン">
           <div class="card-body">
            <h3>天然酵母の食パン</h3>
@@ -46,12 +52,36 @@
            <p class="price">¥480</p>
           </div>
         </article>
-        <article class="card">
+        <article class="card" data-cat="kashi">
           <img src="cake.jpg" alt="メロンパン">
           <div class="card-body">
            <h3>メロンパン</h3>
            <p>外はカリッと、中はふんわり</p> 
            <p class="price">¥220</p>
+          </div>
+        </article>
+        <article class="card" data-cat="kashi">
+          <img src="style2.jpg" alt="シナモンロール">
+          <div class="card-body">
+            <h3>シナモンロール</h3>
+            <p>シナモンの香りと甘いアイシング</p>
+            <p class="price">¥280</p>
+          </div>
+        </article>
+        <article class="card" data-cat="shoku">
+          <img src="style1.jpg" alt="バゲット">
+          <div class="card-body">
+            <h3>バゲット</h3>
+            <p>外はパリッと、中はもっちり</p>
+            <p class="price">¥360</p>
+          </div>
+        </article>
+        <article class="card" data-cat="sozai">
+          <img src="style3.jpg" alt="カレーパン">
+          <div class="card-body">
+            <h3>カレーパン</h3>
+            <p>スパイシーなカレーを包んで揚げました</p>
+            <p class="price">¥260</p>
           </div>
         </article>
       </div>
@@ -228,6 +258,24 @@
       });
       lightbox.addEventListener(`click` , function(){
         lightbox.classList.remove(`open`);
+      });
+      const tabBtns = document.querySelectorAll(`.tab-btn`);
+      const menuCards = document.querySelectorAll(`.card`);
+      tabBtns.forEach(function(btn){
+        btn.addEventListener(`click` , function(){
+        tabBtns.forEach(function (b){
+         b.classList.remove(`active`);
+        });
+        btn.classList.add(`active`);
+        const target = btn.dataset.tab;
+        menuCards.forEach(function(card){
+          if(target === `all` || card.dataset.cat === target){
+            card.classList.remove(`hide`);
+            } else {
+             card.classList.add(`hide`);
+            }
+          });
+        });
       });
     </script>
       
