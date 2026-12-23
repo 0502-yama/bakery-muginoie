@@ -41,6 +41,7 @@
            <h3>クロワッサン</h3>
            <p>バターたっぷり、サクサクの層</p> 
            <p class="price">¥320</p>
+           <button class="add-btn" data-name="クロワッサン" data-price="320">カートに入れる</button>
           </div>
         </article>
         <!-- このcard をあと２つコピーして中身を変える-->
@@ -50,6 +51,7 @@
            <h3>天然酵母の食パン</h3>
            <p>もっちりやわらか、毎日食べたい味</p> 
            <p class="price">¥480</p>
+           <button class="add-btn" data-name="天然酵母の食パン" data-price="480">カートに入れる</button>
           </div>
         </article>
         <article class="card" data-cat="kashi">
@@ -58,6 +60,7 @@
            <h3>メロンパン</h3>
            <p>外はカリッと、中はふんわり</p> 
            <p class="price">¥220</p>
+           <button class="add-btn" data-name="メロンパン" data-price="220">カートに入れる</button>
           </div>
         </article>
         <article class="card" data-cat="kashi">
@@ -66,6 +69,7 @@
             <h3>シナモンロール</h3>
             <p>シナモンの香りと甘いアイシング</p>
             <p class="price">¥280</p>
+            <button class="add-btn" data-name="シナモンロール" data-price="280">カートに入れる</button>
           </div>
         </article>
         <article class="card" data-cat="shoku">
@@ -74,6 +78,7 @@
             <h3>バゲット</h3>
             <p>外はパリッと、中はもっちり</p>
             <p class="price">¥360</p>
+            <button class="add-btn" data-name="バゲット" data-price="360">カートに入れる</button>
           </div>
         </article>
         <article class="card" data-cat="sozai">
@@ -82,8 +87,16 @@
             <h3>カレーパン</h3>
             <p>スパイシーなカレーを包んで揚げました</p>
             <p class="price">¥260</p>
+            <button class="add-btn" data-name="カレーパン" data-price="260">カートに入れる</button>
           </div>
         </article>
+      </div>
+      <div class="cart">
+        <h3>カート</h3>
+        <ul class="cart-list" id="cartlist"></ul>
+        <p class="cart-total">合計:<span id="cartTotal">¥0</span></p>
+        <button class="order-btn" id="orderBtn">注文する</button>
+        <p class="order-msg" id="orderMsg"></p>
       </div>
         <section>
           <h2>パンのギャラリー</h2>
@@ -276,6 +289,28 @@
             }
           });
         });
+      });
+      const cartList = document.getElementById(`cartList`);
+      const cartTotal = document.getElementById(`cartTotal`);
+      let total = 0;
+      document.querySelectorAll(`.add-btn`).forEach(function(btn){
+        btn.addEventListener(`click`,function(){
+          const name = btn.dataset.name;
+          const price = Number(btn.dataset.price);
+          const li = document.createElement(`li`);
+          li.innerHTML = `<span>` + name + `</span><span>¥` + price + `</span>`;
+          cartList.appendChild(li);
+          total = total + price;
+          cartTotal.textContent = `¥` + total ;
+        });
+      });
+      document.getElementById(`orderBtn`).addEventListener(`click`, function(){
+        const msg = document.getElementById(`orderMsg`);
+        if(total === 0) {
+          msg.textContent = `カートにパンをいれてください🍞`;
+        }else{
+          msg.textContent = `ご注文ありがとうございます！合計 ¥` + total + `です🍞`; 
+        }
       });
     </script>
       
