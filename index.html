@@ -292,25 +292,47 @@
       });
       const cartList = document.getElementById(`cartList`);
       const cartTotal = document.getElementById(`cartTotal`);
+      let cart = {};
       let total = 0;
-      document.querySelectorAll(`.add-btn`).forEach(function(btn){
-        btn.addEventListener(`click`,function(){
-          const name = btn.dataset.name;
-          const price = Number(btn.dataset.price);
+      function renderCart(){
+        cartList.innerHTML = ``;
+        total = 0;
+        Object.keys(cart).forEach(function(name){
+          const item = cart[name];
+          total = total + item.price * item.qty;
           const li = document.createElement(`li`);
-          li.innerHTML = `<span>` + name + `</span><span>¥` + price + `</span>`;
+          li.innerHTML = `<span>` + name + `x` + item.qty + `</span><span>¥` + (item.price * item.qty) +`</span>`;
+          const delBtn = document.createElement(`button`);
+          delBtn.className = `del-btn`;
+          delBtn.textContent =`削除`;
+          delBtn.addEventListener(`click`,function(){
+            delete cart[name];
+            renderCart();
+          });
+          li.appendChild(delBtn);
           cartList.appendChild(li);
-          total = total + price;
-          cartTotal.textContent = `¥` + total ;
+        });
+        cartTotal.textContent = `¥` + total;
+      }
+        document.querySelectorAll(`.add-btn`).forEach(function(btn){
+        btn.addEventListener(`click`,function(){
+        const name = btn.dataset.name;
+        const price = Number(btn.dataset.price);
+        if(cart[name]){
+         cart[name].qty = cart[name].qty + 1;
+        } else {
+         cart[name] = {price: price,qty: 1};
+        }
+         renderCart();
         });
       });
-      document.getElementById(`orderBtn`).addEventListener(`click`, function(){
+        document.getElementById(`orderBtn`).addEventListener(`click`,function(){
         const msg = document.getElementById(`orderMsg`);
-        if(total === 0) {
-          msg.textContent = `カートにパンをいれてください🍞`;
-        }else{
-          msg.textContent = `ご注文ありがとうございます！合計 ¥` + total + `です🍞`; 
+        if(total === 0){
+        msg.textContent = `カートにパンを入れてください🍞`;
+        } else {
+         msg.textContent = `ご注文ありがとうございます！合計 ¥` + total + ` です🍞`;
         }
-      });
+         });
     </script>
       

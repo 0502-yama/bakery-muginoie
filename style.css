@@ -392,3 +392,12 @@
       font-weight: bold;
       color: #8c5a2e;
     }
+    .del-btn {
+      border: 1px solid #c0392b;
+      background: #fff;
+      color: #c0392b;
+      padding: 2px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-size: 12px;
+    }
